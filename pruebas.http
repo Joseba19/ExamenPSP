@@ -18,6 +18,18 @@ Content-Type: application/json
   "precio": 24.99
 }
 
+### 3.1. Actualizar juego
+PUT {{host}}/api/juegos/4
+Content-Type: application/json
+
+{
+  "titulo": "Hades",
+  "desarrollador": "Supergiant Games",
+  "anio": 2020,
+  "genero": "Roguelike",
+  "precio": 24.99
+}
+
 ### 4. Comprar un juego retirado (409)
 POST {{host}}/api/compras
 Content-Type: application/json
