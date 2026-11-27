@@ -23,8 +23,6 @@ app.use((req, res, next) => {
     next();
 });
 
-// ENDPOINTS JUEGOS
-
 app.get('/api/juegos', (req, res) => {
     res.json(juegos);
 });
@@ -34,7 +32,7 @@ app.get('/api/juegos/:id', (req, res) => {
     const juego = juegos.find(j => j.id === id);
 
     if (!juego) {
-       return res.status(404);
+       return res.status(404).json({error: 'El juego no existe'});
     };
 
     res.json(juego);
@@ -48,8 +46,8 @@ app.post('/api/juegos', (req, res) => {
         anio: req.body.anio,
         genero: req.body.genero,
         precio: req.body.precio,
-        retirado: false,
-        copiasVendidas: 0
+        retirado: req.body.retirado,
+        copiasVendidas: req.body.copiasVendidas
     };
 
     juegos.push(nJuego);
@@ -62,7 +60,7 @@ app.put('/api/juegos/:id', (req, res) => {
     const index = juegos.findIndex(j => j.id === id);
 
     if (index === -1) {
-       return res.status(404);
+       return res.status(404).json({error: 'El juego no existe'});
     };
 
     juegos[index] = {
@@ -85,9 +83,9 @@ app.delete('/api/juegos/:id', (req, res) => {
     const index = juegos.findIndex(j => j.id === id);
 
     if (index === -1) {
-       return res.status(404);
+       return res.status(404).json({error: 'El juego no existe'});
     } else if (juegos[index].copiasVendidas > 0) {
-        return res.status(409)
+        return res.status(409).json({error: 'Este juego tiene una copia vendida'})
     };
 
     juegos.splice(index, 1);
@@ -97,12 +95,13 @@ app.delete('/api/juegos/:id', (req, res) => {
 
 app.delete('/api/juegos/titulo/:titulo', (req, res) => {
     const titulo = String(req.params.titulo);
+    console.log(titulo)
     const index = juegos.findIndex(j => j.titulo === titulo);
 
     if (index === -1) {
-       return res.status(404);
+       return res.status(404).json({error: 'El juego no existe'});
     } else if (juegos[index].copiasVendidas > 0) {
-        return res.status(409)
+        return res.status(409).json({error: 'Este juego tiene una copia vendida'})
     };
 
     juegos.splice(index, 1);
@@ -121,9 +120,9 @@ app.get('/api/compras/:titulo', (req, res) => {
     const index = juegos.findIndex(j => j.titulo === titulo);
 
     if (index === -1) {
-        return res.status(404);
+        return res.status(404).json({error: 'Esta compra no existe'});
     } else if (juegos[index].copiasVendidas === 0) {
-        return res.status(200);
+        return res.status(200).json({error: 'Ese juego no tiene copias vendidas'});
     };
 
     const compra = compras.find(c => c.juegoId === juegos[index].id)
@@ -179,9 +178,9 @@ app.put('/api/compras/:codigo/reembolsar', (req, res) => {
     const index = compras.findIndex(c => c.codigo === codigo);
     
     if (index === -1) {
-        return res.status(404)
+        return res.status(404).json({error: "Este juego no existe"})
     } else if (compras[index].estado === "Reembolsada") {
-        return res.status(409)
+        return res.status(409).json({error: "Este juego ya ha sido reembolsado"})
     };
 
     const juegoIndex = juegos.findIndex(j => j.id === compras[index].juegoId)

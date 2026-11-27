@@ -7,7 +7,7 @@
     "genero": "Simulación",
     "precio": 14.99,
     "retirado": false,
-    "copiasVendidas": 2
+    "copiasVendidas": 3
   },
   {
     "id": 2,
@@ -17,7 +17,7 @@
     "genero": "Metroidvania",
     "precio": 14.99,
     "retirado": false,
-    "copiasVendidas": 0
+    "copiasVendidas": -1
   },
   {
     "id": 3,
@@ -28,5 +28,23 @@
     "precio": 19.99,
     "retirado": true,
     "copiasVendidas": 0
+  },
+  {
+    "id": 4,
+    "titulo": "Hades",
+    "desarrollador": "Supergiant Games",
+    "anio": 2020,
+    "genero": "Roguelike",
+    "precio": 24.99,
+    "retirado": false,
+    "copiasVendidas": 0
+  },
+  {
+    "id": 5,
+    "titulo": "Hades",
+    "desarrollador": "Supergiant Games",
+    "anio": 2020,
+    "genero": "Roguelike",
+    "precio": 24.99
   }
 ]
