@@ -7,7 +7,7 @@
     "genero": "Simulación",
     "precio": 14.99,
     "retirado": false,
-    "copiasVendidas": 1
+    "copiasVendidas": 2
   },
   {
     "id": 2,
@@ -17,6 +17,16 @@
     "genero": "Metroidvania",
     "precio": 14.99,
     "retirado": false,
-    "copiasVendidas": 1
+    "copiasVendidas": 0
+  },
+  {
+    "id": 3,
+    "titulo": "Celeste",
+    "desarrollador": "Maddy Makes Games",
+    "anio": 2018,
+    "genero": "Plataformas",
+    "precio": 19.99,
+    "retirado": true,
+    "copiasVendidas": 0
   }
 ]

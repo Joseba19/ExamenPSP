@@ -73,6 +73,12 @@ Content-Type: application/json
 ### 8. Compras de un juego inexistente (404)
 GET {{host}}/api/compras/Juego%20Inexistente
 
+### 8.1 Compras de un juego sin compras
+GET {{host}}/api/compras/Celeste
+
+### 8.2 Compras de un juego con compras
+GET {{host}}/api/compras/Hollow%20Knight
+
 ### 9. Reembolsar la compra C001 (200, juego 2 con copiasVendidas 0)
 PUT {{host}}/api/compras/C001/reembolsar
 
@@ -83,7 +89,7 @@ PUT {{host}}/api/compras/C001/reembolsar
 DELETE {{host}}/api/juegos/1
 
 ### 12. Borrar un juego sin compras activas (200)
-DELETE {{host}}/api/juegos/4
+DELETE {{host}}/api/juegos/3
 
 ### 13. Borrar un juego por título sin compras activas (200)
 DELETE {{host}}/api/juegos/titulo/Celeste
